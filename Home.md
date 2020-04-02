@@ -1,5 +1,5 @@
 Testing Center vs. Periphery Theory using Cellular Automata
-
+Original format: https://docs.google.com/document/d/1Zf0RNVMPXcPdfn1xu35ptdfnep2i-76AZljMqFJ_EYY/edit#
 Originally written for: LING 4411
 Author: Benjamin Gillott
 
