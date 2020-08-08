@@ -29,27 +29,28 @@ I used a combination of the HTML and JavaScript (JS) languages for this project.
 There are some limitations to this choice of languages. The primary setbacks are that they are not very efficient, and do not offer control over low level computer architecture. This means that the simulation needs to be somewhat limited in its level of detail to reduce processing strain. While an efficient language such as C or C++ could make a more detailed simulation, it seemed worth the trade off, as that would have greatly increased the difficulty of development.
 
 Program Setup
-	Before beginning the simulation some setup work needed to be done outside of the actual cellular automata logic. The main issue was mapping the shape of Japan’s land mass onto the simulation. I did this by generating a map image of Japan and storing reading each pixel of it to get necessary information. 
-	I first used a photo editing tool to remove anti-aliasing, which is a technique used to blur lines using middling color values, in order to make sure the map only had a finite set of colors when reading it.
+Before beginning the simulation some setup work needed to be done outside of the actual cellular automata logic. The main issue was mapping the shape of Japan’s land mass onto the simulation. I did this by generating a map image of Japan and storing reading each pixel of it to get necessary information. 
+
+I first used a photo editing tool to remove anti-aliasing, which is a technique used to blur lines using middling color values, in order to make sure the map only had a finite set of colors when reading it.
 
 (left to right, a: with anti-aliasing, b:anti-aliasing removed)
 
-	I next added “bridges” between all landmasses to ensure the simulation can reach all parts of the map (c), as well as red pixels to mark areas near Kyoto and Tokyo, in order to later test the theory of the snail (d), as these areas would be used as starting points for linguistic change.
+I next added “bridges” between all landmasses to ensure the simulation can reach all parts of the map (c), as well as red pixels to mark areas near Kyoto and Tokyo, in order to later test the theory of the snail (d), as these areas would be used as starting points for linguistic change.
 
 
 (left to right: c: bridges added, d: centers marked)
 
-	Using the map I then sampled each of its pixels using JavaScript to get a corresponding “map value” for the simulation. I was then able to read from these “map values” in order to draw the simulation correctly. Below is randomized black and white cells both before (e) and after adding the map values (f).
+Using the map I then sampled each of its pixels using JavaScript to get a corresponding “map value” for the simulation. I was then able to read from these “map values” in order to draw the simulation correctly. Below is randomized black and white cells both before (e) and after adding the map values (f).
 
 
 (left to right: e: random 250x250, f: mapped 250x250)
 
-	Before proceeding to the cell functions there is an important clarification to make on how values are displayed. A pixel’s color is represented by three values, [R,G,B], representing red green and blue. Each of these values range from 0 to 255. In most cellular automata there are a small number of states a cell can take on, such as the 1 or 0 in Conway’s Game of Life (7), which are drawn as white or black. However a pixel can easily represent more complex values, such as by drawing a “greyscale” value, between white and black.  
+Before proceeding to the cell functions there is an important clarification to make on how values are displayed. A pixel’s color is represented by three values, [R,G,B], representing red green and blue. Each of these values range from 0 to 255. In most cellular automata there are a small number of states a cell can take on, such as the 1 or 0 in Conway’s Game of Life (7), which are drawn as white or black. However a pixel can easily represent more complex values, such as by drawing a “greyscale” value, between white and black.  
 In the simulations below black is used to denote a low value, while colors closer to white mark higher numbers.
 
 
 Linguistic Assumptions
-	To design the basic simulations shown below, I made somewhat aggressive linguistic assumptions to facilitate easier programming. It could be much more interesting to see simulations without these assumptions, however I was unable to in the given time window.
+To design the basic simulations shown below, I made somewhat aggressive linguistic assumptions to facilitate easier programming. It could be much more interesting to see simulations without these assumptions, however I was unable to in the given time window.
 Firstly, language state was represented as a number, with low values representing an early state of the language, and higher values representing later state. This differs from the theory of the snail (2), as that had a small handful of states, representing the number of terms available for use. It would actually be much more interesting to run the simulation with a small handful of states, as this would be closer to Yanagita Kunio’s theory, and it would be likely to produce a more varied progression.
 It is also assumed that there is only one “strain” of language, and that it can only develop linearly. It cannot regress or deviate. It would be possible to add more strains to enable a rendition of parallel evolution of language.
 
@@ -58,18 +59,18 @@ The first simulation had each cell immediately adapt to the highest value of the
 
 (g: linear, time progression from left to right)
 
-	The next rendition had a smoother “diffusion” algorithm. This meant that each cell looked at the average of the values of neighboring cells, and evolved based on that sum and a constant growth factor. It also enabled language development outside of Kyoto and Tokyo regions, but with a much lower starting growth.
-	This was a much smoother and more interesting simulation. There are issues in how quickly language develops outside of the given centers, which makes it difficult to see progression. However this could be quite interesting and accurate if implementing the multiple strains of language idea mentioned above, as it would allow new strains to develop simultaneously.
+The next rendition had a smoother “diffusion” algorithm. This meant that each cell looked at the average of the values of neighboring cells, and evolved based on that sum and a constant growth factor. It also enabled language development outside of Kyoto and Tokyo regions, but with a much lower starting growth.
+This was a much smoother and more interesting simulation. There are issues in how quickly language develops outside of the given centers, which makes it difficult to see progression. However this could be quite interesting and accurate if implementing the multiple strains of language idea mentioned above, as it would allow new strains to develop simultaneously.
 
 (h: diffusion, time progression from left to right)
 
-	The final simulation run had a cell growth equation similar to the one seen in diffusion. It was different as it removed the growth in areas aside from Tokyo and Kyoto, and added a randomization factor that affected how well a cell’s language state would spread to a neighboring cell.
-	This resulted in a smooth, pseudo-random progression across the landmass. If combined with some more advanced assumptions, I believe this simulation would be the most effective in testing the theory of the snail.
+The final simulation run had a cell growth equation similar to the one seen in diffusion. It was different as it removed the growth in areas aside from Tokyo and Kyoto, and added a randomization factor that affected how well a cell’s language state would spread to a neighboring cell.
+This resulted in a smooth, pseudo-random progression across the landmass. If combined with some more advanced assumptions, I believe this simulation would be the most effective in testing the theory of the snail.
 
 (i: randomized, time progression from left to right)
 
 Future Directions:
-	Next steps include having fewer states rather than a gradient, and adding parallel evolution of language as mentioned above. It also be useful to improve the visualization tool using more color than a simple greyscale, as it would provide much more information. Finally, the end goal after creating a more interesting simulation would be to look at actual data, such as the maps of the use of ででむし or other terms for snail, and see how the simulations compares to historical evidence.
+Next steps include having fewer states rather than a gradient, and adding parallel evolution of language as mentioned above. It also be useful to improve the visualization tool using more color than a simple greyscale, as it would provide much more information. Finally, the end goal after creating a more interesting simulation would be to look at actual data, such as the maps of the use of ででむし or other terms for snail, and see how the simulations compares to historical evidence.
 
 Results: 
 Thus far it is difficult to draw conclusions from the simulations run. It is possible to see elements of circular spreading as described in the center vs. periphery theory (2)  in the third simulation (i). However, without the addition of more advanced rulesets on cell growth, it is a somewhat meaningless comparison. 
