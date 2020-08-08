@@ -15,17 +15,18 @@ Cellular automata can be loosely described as any simulation that operates based
         (left: Conway’s Game of Life [7], right: Langton’s Ant [8])
 Both of these automata function through the basic premise of changing the state of a cell over time. The resulting state always depends on the state of the surrounding cells.
 
-	Cellular automata has previously been used in linguistics to model multilingualism in Spain [1]. In this study very similar rules to Conway’s Game of Life were used, however cell states represented speakers of Catalan, primary Spanish, or  bilingualism. The simulation was set up to represent current Spain, and see how the two languages might interact over time. While the goals of that paper were rather different from this project, it is a reassurance that cellular automata can be used to model linguistic change if done correctly.
+Cellular automata has previously been used in linguistics to model multilingualism in Spain [1]. In this study very similar rules to Conway’s Game of Life were used, however cell states represented speakers of Catalan, primary Spanish, or  bilingualism. The simulation was set up to represent current Spain, and see how the two languages might interact over time. While the goals of that paper were rather different from this project, it is a reassurance that cellular automata can be used to model linguistic change if done correctly.
 
 
 
 **Simulation**
-	The implementation of our cellular automaton for this project stores values for each cell in a two dimensional array of values. The program defines a per cell value calculation function, which is the critical logic of the simulation. A time stepping function applies the value function to each element of the array, and creates the next “time step” of the automaton. The resulting values are drawn to the screen. Below is an example of a state from a Conway’s Game of Life simulation, with the two values represented by black and white.
+The implementation of our cellular automaton for this project stores values for each cell in a two dimensional array of values. The program defines a per cell value calculation function, which is the critical logic of the simulation. A time stepping function applies the value function to each element of the array, and creates the next “time step” of the automaton. The resulting values are drawn to the screen. Below is an example of a state from a Conway’s Game of Life simulation, with the two values represented by black and white.
 
 
 Programming Languages
-	I used a combination of the HTML and JavaScript (JS) languages for this project. These languages are useful as it is relatively simple to run as a website, and therefore lends itself to rapid prototyping. HTML handles the frontend and simulation display, while the JS code runs the “logic” of the simulation. 
-	There are some limitations to this choice of languages. The primary setbacks are that they are not very efficient, and do not offer control over low level computer architecture. This means that the simulation needs to be somewhat limited in its level of detail to reduce processing strain. While an efficient language such as C or C++ could make a more detailed simulation, it seemed worth the trade off, as that would have greatly increased the difficulty of development.
+I used a combination of the HTML and JavaScript (JS) languages for this project. These languages are useful as it is relatively simple to run as a website, and therefore lends itself to rapid prototyping. HTML handles the frontend and simulation display, while the JS code runs the “logic” of the simulation. 
+
+There are some limitations to this choice of languages. The primary setbacks are that they are not very efficient, and do not offer control over low level computer architecture. This means that the simulation needs to be somewhat limited in its level of detail to reduce processing strain. While an efficient language such as C or C++ could make a more detailed simulation, it seemed worth the trade off, as that would have greatly increased the difficulty of development.
 
 Program Setup
 	Before beginning the simulation some setup work needed to be done outside of the actual cellular automata logic. The main issue was mapping the shape of Japan’s land mass onto the simulation. I did this by generating a map image of Japan and storing reading each pixel of it to get necessary information. 
